@@ -1,6 +1,401 @@
 var pd = {
-  version: "1.4.11",
-  bookmarkver: "1.4",
+  version: "1.5.0",
+  bookmarkver: "1.5",
+  assets: {
+    stylesheet: `
+    /* CSS FOR USERSCRIPT */
+
+    #pd__central {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 1em;
+        line-height: 2em;
+        margin: 20px;
+        margin-right: 320px;
+        padding: 20px;
+    }
+
+    .goodbye::after,
+    .goodbye2::after,
+    #pd__central::after {
+        content: "";
+        clear: left;
+        display: block;
+    }
+
+    .goodbye2 {
+        display: none;
+    }
+
+    .complete[style*="block"] .goodbye2 {
+        display: block;
+    }
+
+    .submit-bug {
+        float: left;
+        width: 50%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .faq {
+        float: left;
+        width: 50%;
+    }
+
+    .faq blockquote {
+        border-left: 3px solid #09f;
+        padding-left: 1.2em;
+        margin: .5em 0;
+    }
+    .faq p {
+        line-height: 1.1em;
+        text-indent: 1.5em;
+    }
+
+    .xt {
+        display: none;
+    }
+    .xt:checked~.xtr-section {
+        display: block;
+    }
+    .xt~label::after {
+        color: #09f;
+        content: "+";
+        font-weight: bold;
+        margin-left: .2em;
+    }
+    .xt:checked~label::after {
+        content: "-";
+    }
+    .xt.xtr {
+        display: inline-block;
+    }
+    .ind {
+        margin-left: 1em !important;
+    }
+    #pd__central input[type="checkbox"] {
+        margin-right: .5em;
+        position: relative;
+        top: 3px;
+    }
+    b.m {
+        color: #590;
+        margin-right: .4em;
+    }
+    #pd__central a {
+        cursor: pointer;
+    }
+    .xtr-section {
+        background: #eee;
+        display: none;
+        max-height: 20em;
+        overflow-y: auto;
+        padding: .5em 1em;
+    }
+    #pd__central textarea {
+        min-height: 3em;
+        min-width: 200px;
+        width: 50%;
+    }
+    #pd__central .label {
+        display: block;
+        text-align: center;
+    }
+    #pd__central .progress {
+        border: 1px solid #ccc;
+        border-radius: 0.5em;
+        height: 2em;
+        margin-bottom: 1em;
+        position: relative;
+    }
+    #pd__central .bar,
+    #pd__central .text {
+        display: block;
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+    }
+    #pd__central .bar {
+        background: #def;
+        z-index: 0;
+    }
+    #pd__central .text {
+        text-align: center;
+        width: 100%;
+        z-index: 1;
+    }
+
+    #pd__central .text::before {
+        content: attr(data-top)"/"attr(data-bottom);
+    }
+
+    .processing {
+        display: none;
+    }
+
+    .xtr-section a {
+        text-decoration: underline;
+    }
+
+    .xtr-section a.disabled,
+    .xtr-section a.loading {
+        color: #999;
+    }
+
+    .gt-toggle+label {
+        cursor: pointer;
+        border-bottom: 1px dashed #333;
+    }
+
+    .gt-toggle+label::before {
+        content:"Less than";
+    }
+    .gt-toggle.greater+label::before {
+        content:"Greater than";
+    }
+
+    #pd__date-selector .gt-toggle+label::before {
+        content:"Older than";
+    }
+    #pd__date-selector .gt-toggle.greater+label::before {
+        content:"Newer than";
+    }
+
+
+    .hidden {
+        display: none;
+    }
+
+    /* Subreddit Style */
+
+    .linkflairlabel {
+        max-width: none !important;
+    }
+    .titlebox a {
+      color: #64b2ff;
+      text-decoration: underline;
+    }
+    .side {
+      position: relative;
+      padding-left: 20px;
+      z-index: 15;
+    }
+
+    .listing-page .stickied+.clearleft+.linkflair-old,
+    .listing-page .stickied+.linkflair-old {
+      margin-top: 80px;
+      position: relative;
+      overflow: visible !important;
+    }
+
+
+    .listing-page .stickied+.clearleft+.linkflair-old::before,
+    .listing-page .stickied+.linkflair-old::before {
+      content: "Old Versions";
+      display: block;
+      position: absolute;
+      top: -2em;
+      left: 0;
+      font-weight: bold;
+      font-size: 14px;
+      border-bottom: 1px solid;
+      width: 100%;
+    }
+
+    .debugging {
+        display: none;
+    }
+
+    .progress__byline {
+        display: table;
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 2em;
+    }
+
+    .progress__byline .row {
+        display: table-row;
+        width: 100%;
+    }
+
+    .progress__byline .row .type {
+        display: none;
+        border-top: 1px solid #ccc;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .progress__byline .row .type.visible {
+        display: table-cell;
+    }
+
+    .progress__byline .row .type .num::before {
+        content: attr(data-num);
+    }
+
+    .progress__byline .num {
+        display: block;
+        font-weight: bold;
+        font-size: 1.2em;
+    }
+
+    .progress__byline .ignored .reasons {
+        margin: 0;
+        padding: 0;
+        line-height: 1em;
+        color: #999;
+    }
+    .progress__byline .ignored .reasons *::after {
+        content: attr(data-num);
+    }
+
+    #progress__item-output.onecol>div {
+        width: 100%;
+    }
+
+    #progress__item-output.twocol>div {
+        float: left;
+        width: 50%;
+    }
+
+    #progress__item-output::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    #progress__item-output a {
+        display: block;
+    }
+
+    #pd__central hr {
+        margin: 2em 0 1em;
+    }
+
+    .export-button {
+        display: block;
+        width: 250px;
+        text-align: center;
+        background: #09f;
+        color: #fff;
+        font-size: 14px;
+        padding: 5px;
+        margin: 0 auto;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+    .request-status {
+        background: #fff6d6;
+        border: 1px solid #e6c65c;
+        border-radius: 4px;
+        margin-bottom: 1em;
+        padding: .5em 1em;
+    }
+
+    .issue-report pre {
+        background: #eee;
+        max-height: 24em;
+        overflow: auto;
+        padding: 1em;
+        white-space: pre-wrap;
+    }
+    `,
+    centralForm: `
+    <h2>Power Delete Suite</h2>
+    <form id="pd__form">
+      <p>
+        Please review all options before pressing "Process".
+    This process is <b>NOT</b> reversible.
+      </p>
+      <hr/>
+
+      <h3>Actions to perform</h3>
+      <div><input checked type="checkbox" id="pd__export" name="pd__export"><label for="pd__export">Prepare local backup of items</label></div>
+      <div><input checked type="checkbox" id="pd__submissions" name="pd__submissions"><label for="pd__submissions">Remove submissions</label></div>
+      <div><input checked type="checkbox" id="pd__comments" name="pd__comments"><label for="pd__comments">Remove comments</label></div>
+      <div data-help="If editing is enabled at the same time as deleting, the item will be edited BEFORE deleting it.">
+        <input class="xt xtr" type="checkbox" id="pd__comments-edit" name="pd__comments-edit"><label for="pd__comments-edit">Edit comments / self posts</label><a class="pd__q">?</a>
+        <div id="edit-form" class="xt xtr-section">
+          <textarea placeholder="Enter text to edit comments or self posts to." id="pd__comments-edit-text" name="pd__comments-edit-text"></textarea>
+        </div>
+      </div>
+      <hr/>
+
+      <h3>Filters</h3>
+      <div>
+        <input class="xt xtr" type="checkbox" id="pd__subreddits" name="pd__subreddits"><label for="pd__subreddits">Filter by subreddits</label>
+        <div id="pd__sub-list" class="xt xtr-section">
+          <b>Perform actions on any subreddit that is checked:</b>
+        </div>
+      </div>
+      <div>
+        <input class="xt xtr" type="checkbox" id="pd__score" name="pd__score"><label for="pd__score">Filter by score</label>
+        <div id="pd__score-selector" class="xtr-section">
+          <div><b>Perform actions on items with a score:</b></div>
+          <input class="gt-toggle hidden greater" id="pd__score-dirtoggle" name="pd__score-dirtoggle" type="checkbox" checked /><label for="pd__score-dirtoggle" title="toggle"></label> <input id="pd__score-num" type="tel" placeholder="200" name="pd__score-num" class="num-only"/>
+        </div>
+      </div>
+      <div>
+        <input class="xt xtr" type="checkbox" id="pd__date" name="pd__date"><label for="pd__date">Filter by date</label>
+        <div id="pd__date-selector" class="xtr-section">
+          <div><b>Perform actions on items with a date time:</b></div>
+          <input class="gt-toggle hidden greater" id="pd__date-dirtoggle" name="pd__date-dirtoggle" type="checkbox" checked /><label for="pd__date-dirtoggle" title="toggle"></label> <input id="pd__date-num" type="tel" placeholder="60" value="60" name="pd__date-num" class="num-only"/> <span>minutes ago</span>
+           <div>Set to: <a class="pd__insert" data-target="#pd__date-num" data-value="60">1 hour</a>
+           <a class="pd__insert" data-target="#pd__date-num" data-value="1440">1 day</a>
+           <a class="pd__insert" data-target="#pd__date-num" data-value="10080">1 week</a>
+           <a class="pd__insert" data-target="#pd__date-num" data-value="43200">30 days</a>
+           <a class="pd__insert" data-target="#pd__date-num" data-value="262800">half year</a>
+           <a class="pd__insert" data-target="#pd__date-num" data-value="525600">year</a></div>
+        </div>
+      </div>
+      <div><input checked type="checkbox" id="pd__gilded" name="pd__gilded"><label for="pd__gilded">Do not perform actions on gilded</label></div>
+      <div><input checked type="checkbox" id="pd__saved" name="pd__saved"><label for="pd__saved">Do not perform actions on saved</label></div>
+      <div><input checked type="checkbox" id="pd__mod" name="pd__mod"><label for="pd__mod">Do not perform actions on mod distinguished</label></div>
+      <hr/>
+      <div>
+        <button>Process</button><input checked type="checkbox" id="pd__remember" name="pd__remember" class="ind"><label for="pd__remember" data-help="This will store data on your local computer.
+    It will NOT transmit any of this data.">Remember Settings<a class="pd__q">?</a></label>
+      </div>
+    </form>
+
+
+    <div class="processing">
+      <span class="label">Page Progress</span>
+      <div id="progress_page" class="progress">
+        <span class="bar"></span>
+        <span class="text" data-top="" data-bottom=""></span>
+      </div>
+      <span class="label">Page Item Progress</span>
+      <div id="progress_item" class="progress">
+        <span class="bar"></span>
+        <span class="text" data-top="" data-bottom=""></span>
+      </div>
+      <div class="progress__byline"><div class="row">
+         <span class="type errors"><span class="num" data-num=""></span> errors</span>
+         <span class="type exported"><span class="num" data-num=""></span> exported</span>
+         <span class="type edited"><span class="num" data-num=""></span> edited</span>
+         <span class="type deleted"><span class="num" data-num=""></span> deleted</span>
+         <span class="type ignored"><span class="num" data-num=""></span> ignored<span class="reasons"></span></span>
+      </div></div>
+    </div>
+
+
+    <div class="complete">
+      <div class="summary"></div>
+      <div class="progress__byline"><div class="row">
+         <span class="type errors"><span class="num" data-num=""></span> errors</span>
+         <span class="type exported"><span class="num" data-num=""></span> exported</span>
+         <span class="type edited"><span class="num" data-num=""></span> edited</span>
+         <span class="type deleted"><span class="num" data-num=""></span> deleted</span>
+         <span class="type ignored"><span class="num" data-num=""></span> ignored<span class="reasons"></span></span>
+      </div></div>
+      <div class="goodbye"></div>
+    </div>
+    `,
+  },
   editStrings: [
     "I love ice cream.",
     "I hate beer.",
@@ -245,7 +640,7 @@ var pd = {
             alert(
               'Sadly, there]\'s no way to automatically update the bookmark. :/\nScroll down to the "Install PowerDeleteSuite" button on the github page. Replace your CURRENT bookmark with the one found there to install the latest bookmark.'
             );
-            document.location.href = "https://github.com/j0be/PowerDeleteSuite";
+            document.location.href = "https://github.com/peroxy/PowerDeleteSuite";
             return false;
           }
         }
@@ -256,26 +651,6 @@ var pd = {
           ? localStorage.getItem("pd_ver")
           : "0";
         localStorage.setItem("pd_ver", pd.version);
-        if (pd.version !== pd.prevRunVersion) {
-          if (
-            confirm(
-              "You've gotten the latest update! You are now running PowerDeleteSuite v" +
-                pd.version +
-                ". Would you like to open the changelog in a new tab?"
-            )
-          ) {
-            $.ajax({ url: "/r/PowerDeleteSuite/new.json" }).then(
-              function (data) {
-                window.open(
-                  "https://reddit.com" + data.data.children[0].data.permalink
-                );
-              },
-              function () {
-                window.open("https://reddit.com/r/PowerDeleteSuite");
-              }
-            );
-          }
-        }
         return true;
       }
       return pd.debugging || (checkBookmarkletVersion() && checkAppVersion());
@@ -327,45 +702,19 @@ var pd = {
       pd.setup.applyCentral();
     },
     applyStyles: function () {
-      $.ajax({
-        url: "https://raw.githubusercontent.com/mykola2312/PowerDeleteSuite/master/stylesheet.json",
-        context: $("#pd__style"),
-      }).then(
-        function (data) {
-          console.log(data);
-          $(this)[0].innerHTML = JSON.parse(data).data.stylesheet;
-          $("#pd__central").show();
-        },
-        function () {
-          alert("Error retrieving CSS from /r/PowerDeleteSuite");
-        }
-      );
+      $("#pd__style").text(pd.assets.stylesheet);
+      $("#pd__central").show();
     },
     applyCentral: function () {
-      $.ajax({
-        url: "/r/PowerDeleteSuite/wiki/centralform.json",
-        context: $("#pd__central"),
-      }).then(
-        function (data) {
-          $(this).html($("<textarea/>").html(data.data.content_md).text());
-          if ($("#pd__style").html() === "") {
-            $(this).hide();
-          }
-          if (pd.debugging) {
-            $(this).find(".debugging").removeClass("debugging");
-          }
-          $(this)
-            .find("h2")
-            .first()
-            .text("Power Delete Suite v" + pd.version);
-          pd.setup.applySubList();
-          pd.setup.bindUI();
-          pd.helpers.restoreSettings();
-        },
-        function () {
-          alert("Error retrieving markup from /r/PowerDeleteSuite");
-        }
-      );
+      var central = $("#pd__central");
+      central.html(pd.assets.centralForm);
+      if (pd.debugging) {
+        central.find(".debugging").removeClass("debugging");
+      }
+      central.find("h2").first().text("Power Delete Suite v" + pd.version);
+      pd.setup.applySubList();
+      pd.setup.bindUI();
+      pd.helpers.restoreSettings();
     },
     applySubList: function () {
       var sub_arr = [],
@@ -411,8 +760,10 @@ var pd = {
       window.pd_processing = true;
       pd.exportItems = [];
       pd.exportIds = [];
+      pd.requests.reset();
       pd.task = {
         after: "",
+        issues: [],
         info: {
           numPages: Math.min(
             ($("#pd__submissions").is(":checked") ? 8 : 0) +
@@ -424,7 +775,7 @@ var pd = {
           donePages: 0,
           doneItems: 0,
 
-          pageCalls: 0,
+          ajaxCalls: 0,
           edited: 0,
           deleted: 0,
           errors: 0,
@@ -658,6 +1009,205 @@ var pd = {
         localStorage.removeItem("pd_storage");
       }
     },
+    itemPermalink: function (item) {
+      if (!item || !item.data) {
+        return null;
+      }
+      if (item.data.permalink) {
+        return item.data.permalink;
+      }
+      if (item.data.link_id && item.data.id) {
+        return (
+          "/r/" +
+          item.data.subreddit +
+          "/comments/" +
+          item.data.link_id.replace(/^t\d_/, "") +
+          "/x/" +
+          item.data.id +
+          "?context=3"
+        );
+      }
+      return null;
+    },
+    recordIssue: function (
+      action,
+      item,
+      xhr,
+      textStatus,
+      errorThrown,
+      details
+    ) {
+      details = details || {};
+      var issue = {
+        timestamp: new Date().toISOString(),
+        action: action,
+        itemType: item ? (item.kind == "t3" ? "submission" : "comment") : null,
+        id: item && item.data ? item.data.name : null,
+        subreddit: item && item.data ? item.data.subreddit : null,
+        permalink: pd.helpers.itemPermalink(item),
+        status: xhr && typeof xhr.status === "number" ? xhr.status : null,
+        statusText: textStatus || (xhr ? xhr.statusText : null) || null,
+        message: errorThrown ? String(errorThrown) : null,
+      };
+      for (var key in details) {
+        if (Object.prototype.hasOwnProperty.call(details, key)) {
+          issue[key] = details[key];
+        }
+      }
+      if (pd.task && pd.task.issues) {
+        pd.task.issues.push(issue);
+        pd.task.info.errors = pd.task.issues.length;
+      }
+      console.warn("Power Delete Suite issue", issue);
+      return issue;
+    },
+  },
+  requests: {
+    baseDelayMs: 10000,
+    maxDelayMs: 120000,
+    defaultRateLimitWaitMs: 60000,
+    maxRateLimitRetries: 3,
+    reset: function () {
+      pd.requests.delayMs = pd.requests.baseDelayMs;
+      pd.requests.nextAt = 0;
+    },
+    header: function (xhr, name) {
+      return xhr && xhr.getResponseHeader
+        ? xhr.getResponseHeader(name)
+        : null;
+    },
+    retryAfterMs: function (xhr) {
+      var retryAfter = pd.requests.header(xhr, "Retry-After"),
+        seconds = parseFloat(retryAfter),
+        retryDate,
+        resetSeconds;
+      if (isFinite(seconds)) {
+        return Math.max(1000, Math.ceil(seconds * 1000));
+      }
+      if (retryAfter) {
+        retryDate = Date.parse(retryAfter);
+        if (isFinite(retryDate)) {
+          return Math.max(1000, retryDate - Date.now());
+        }
+      }
+      resetSeconds = parseFloat(
+        pd.requests.header(xhr, "X-Ratelimit-Reset")
+      );
+      return isFinite(resetSeconds)
+        ? Math.max(1000, Math.ceil(resetSeconds * 1000))
+        : pd.requests.defaultRateLimitWaitMs;
+    },
+    updateDelayFromHeaders: function (xhr) {
+      var remaining = parseFloat(
+          pd.requests.header(xhr, "X-Ratelimit-Remaining")
+        ),
+        resetSeconds = parseFloat(
+          pd.requests.header(xhr, "X-Ratelimit-Reset")
+        ),
+        recommendedDelay;
+      if (isFinite(remaining) && remaining > 0 && isFinite(resetSeconds)) {
+        recommendedDelay = Math.ceil((resetSeconds * 1000) / remaining) + 500;
+        pd.requests.delayMs = Math.min(
+          pd.requests.maxDelayMs,
+          Math.max(pd.requests.delayMs, recommendedDelay)
+        );
+      } else if (
+        isFinite(remaining) &&
+        remaining <= 0 &&
+        isFinite(resetSeconds) &&
+        resetSeconds > 0
+      ) {
+        pd.requests.nextAt = Math.max(
+          pd.requests.nextAt,
+          Date.now() + Math.ceil(resetSeconds * 1000)
+        );
+      }
+    },
+    setStatus: function (message) {
+      var status = $("#pd__central .request-status");
+      if (status.length === 0) {
+        status = $('<div class="request-status"/>').prependTo(
+          "#pd__central .processing"
+        );
+      }
+      status.text(message || "").toggle(!!message);
+    },
+    send: function (options, handlers, metadata, rateLimitRetries) {
+      var retryCount = rateLimitRetries || 0,
+        waitMs = Math.max(0, pd.requests.nextAt - Date.now());
+      if (waitMs > 1000) {
+        pd.requests.setStatus(
+          "Waiting " +
+            Math.ceil(waitMs / 1000) +
+            " seconds before the next Reddit request."
+        );
+      }
+      setTimeout(function () {
+        pd.requests.setStatus("");
+        pd.requests.nextAt = Date.now() + pd.requests.delayMs;
+        pd.task.info.ajaxCalls++;
+        $.ajax(options).then(
+          function (data, textStatus, xhr) {
+            pd.requests.updateDelayFromHeaders(xhr);
+            handlers.success(data, textStatus, xhr);
+          },
+          function (xhr, textStatus, errorThrown) {
+            var cooldownMs;
+            pd.requests.updateDelayFromHeaders(xhr);
+            if (xhr && xhr.status === 429) {
+              cooldownMs = pd.requests.retryAfterMs(xhr);
+              pd.requests.delayMs = Math.min(
+                pd.requests.maxDelayMs,
+                Math.max(pd.requests.baseDelayMs, pd.requests.delayMs * 2)
+              );
+              pd.requests.nextAt = Math.max(
+                pd.requests.nextAt,
+                Date.now() + cooldownMs
+              );
+              pd.helpers.recordIssue(
+                "rate-limit",
+                metadata ? metadata.item : null,
+                xhr,
+                textStatus,
+                errorThrown,
+                {
+                  request: metadata ? metadata.action : null,
+                  retry: retryCount < pd.requests.maxRateLimitRetries,
+                  retryInSeconds: Math.ceil(cooldownMs / 1000),
+                  requestIntervalSeconds: Math.ceil(
+                    pd.requests.delayMs / 1000
+                  ),
+                  rateLimitRemaining: pd.requests.header(
+                    xhr,
+                    "X-Ratelimit-Remaining"
+                  ),
+                  rateLimitReset: pd.requests.header(
+                    xhr,
+                    "X-Ratelimit-Reset"
+                  ),
+                }
+              );
+              if (retryCount < pd.requests.maxRateLimitRetries) {
+                pd.requests.setStatus(
+                  "Reddit rate limit detected. Retrying in " +
+                    Math.ceil(cooldownMs / 1000) +
+                    " seconds; future requests will be slower."
+                );
+                pd.requests.send(
+                  options,
+                  handlers,
+                  metadata,
+                  retryCount + 1
+                );
+                return;
+              }
+            }
+            pd.requests.setStatus("");
+            handlers.failure(xhr, textStatus, errorThrown);
+          }
+        );
+      }, waitMs);
+    },
   },
   actions: {
     page: {
@@ -697,67 +1247,78 @@ var pd = {
         return true;
       },
       handle: function () {
-        pd.task.pageCalls++;
-        $.ajax({
-          url: pd.endpoints[pd.task.paths.sections[0]],
-          data: {
-            q:
-              pd.task.paths.sections[0] == "search"
-                ? "author:" +
-                  pd.config.user +
-                  (!pd.task.config.isRemovingPosts &&
-                  !pd.task.config.isExporting
-                    ? " self:1"
-                    : "")
-                : null,
-            after: pd.task.after,
-            sort: pd.task.paths.sorts[0],
-            t: pd.task.paths.timeframes[0],
+        var section = pd.task.paths.sections[0],
+          sort = pd.task.paths.sorts[0],
+          timeframe = pd.task.paths.timeframes[0];
+        pd.requests.send(
+          {
+            url: pd.endpoints[section],
+            data: {
+              q:
+                section == "search"
+                  ? "author:" +
+                    pd.config.user +
+                    (!pd.task.config.isRemovingPosts &&
+                    !pd.task.config.isExporting
+                      ? " self:1"
+                      : "")
+                  : null,
+              after: pd.task.after,
+              sort: sort,
+              t: timeframe,
+            },
           },
-        }).then(
-          function (resp) {
-            if (resp.data) {
-              var children = resp.data.children;
-              pd.task.info.donePages++;
-              if (children.length > 0) {
-                pd.task.info.doneItems = 0;
-                pd.task.info.numItems = children.length;
-                pd.task.items = children;
-                pd.actions.children.handleGroup();
+          {
+            success: function (resp, textStatus, xhr) {
+              if (resp && resp.data) {
+                var children = resp.data.children;
+                pd.task.info.donePages++;
+                if (children.length > 0) {
+                  pd.task.info.doneItems = 0;
+                  pd.task.info.numItems = children.length;
+                  pd.task.items = children;
+                  pd.actions.children.handleGroup();
+                } else {
+                  pd.task.after = "";
+                  pd.actions.page.shift();
+                  pd.actions.page.next();
+                }
               } else {
-                pd.task.after = "";
+                pd.helpers.recordIssue(
+                  "load-page",
+                  null,
+                  xhr,
+                  textStatus,
+                  null,
+                  {
+                    section: section,
+                    sort: sort,
+                    timeframe: timeframe,
+                    message: "Reddit returned a response without listing data.",
+                  }
+                );
                 pd.actions.page.shift();
                 pd.actions.page.next();
               }
-            } else {
-              pd.task.info.errors++;
-              if (
-                confirm(
-                  "Reddit seems to be under heavy load. Would you like to continue processing?"
-                )
-              ) {
-                pd.actions.page.shift();
-                pd.actions.page.handle();
-              } else {
-                pd.ui.done();
-              }
-            }
-          },
-          function () {
-            pd.task.info.errors++;
-            if (
-              confirm(
-                "Error getting " +
-                  pd.task.paths.sections[0] +
-                  " page. Would you like to retry?"
-              )
-            ) {
-              pd.actions.page.handle();
-            } else {
+            },
+            failure: function (xhr, textStatus, errorThrown) {
+              pd.helpers.recordIssue(
+                "load-page",
+                null,
+                xhr,
+                textStatus,
+                errorThrown,
+                {
+                  section: section,
+                  sort: sort,
+                  timeframe: timeframe,
+                }
+              );
               pd.actions.page.shift();
               pd.actions.page.next();
-            }
-          }
+            },
+          },
+          { action: "load-page" }
         );
       },
     },
@@ -789,12 +1350,14 @@ var pd = {
         } else if (shouldBeActedOn) {
           if (
             !item.pdEdited &&
+            !item.pdEditFailed &&
             (item.data.is_self || item.kind == "t1") &&
             pd.task.config.isEditing
           ) {
             pd.actions.edit(item);
           } else if (
             !item.pdDeleted &&
+            !item.pdDeleteFailed &&
             ((item.kind == "t3" && pd.task.config.isRemovingPosts) ||
               (item.kind == "t1" && pd.task.config.isRemovingComments))
           ) {
@@ -863,7 +1426,9 @@ var pd = {
           str += pd.helpers.csvCell(item.data.created_utc);
           str += pd.helpers.csvCell(
             (item.pdEdited ? "edited " : "") +
-              (item.pdDeleted ? "deleted " : "")
+              (item.pdDeleted ? "deleted " : "") +
+              (item.pdEditFailed ? "edit failed " : "") +
+              (item.pdDeleteFailed ? "delete failed " : "")
           );
           pd.exportItems.push(str);
           pd.exportIds.push(item.data.id);
@@ -872,9 +1437,9 @@ var pd = {
       },
     },
     delete: function (item) {
-      setTimeout(() => {
-        if (pd.performActions) {
-          $.ajax({
+      if (pd.performActions) {
+        pd.requests.send(
+          {
             url: "/api/del",
             method: "post",
             data: {
@@ -883,40 +1448,38 @@ var pd = {
               uh: pd.config.uh,
               renderstyle: "html",
             },
-          }).then(
-            function () {
+          },
+          {
+            success: function () {
               pd.task.items[0].pdDeleted = true;
               pd.actions.children.handleSingle();
             },
-            function () {
-              pd.task.info.errors++;
-              if (
-                confirm(
-                  "Error deleting " +
-                    (item.kind == "t3" ? "post" : "comment") +
-                    ", would you like to retry?"
-                )
-              ) {
-                pd.actions.children.handleSingle();
-              } else {
-                pd.actions.children.finishItem();
-                pd.actions.children.handleGroup();
-              }
-            }
-          );
-        } else {
-          pd.task.items[0].pdDeleted = true;
-          pd.task.after = pd.task.items[0].data.name;
-          pd.actions.children.handleSingle();
-        }
-      }, 5000);
+            failure: function (xhr, textStatus, errorThrown) {
+              item.pdDeleteFailed = true;
+              pd.helpers.recordIssue(
+                "delete",
+                item,
+                xhr,
+                textStatus,
+                errorThrown
+              );
+              pd.actions.children.handleSingle();
+            },
+          },
+          { action: "delete", item: item }
+        );
+      } else {
+        pd.task.items[0].pdDeleted = true;
+        pd.task.after = pd.task.items[0].data.name;
+        pd.actions.children.handleSingle();
+      }
     },
     edit: function (item) {
-      setTimeout(() => {
-        if (pd.performActions) {
-          var editString = pd.task.config.editText ||
-            pd.editStrings[Math.floor(Math.random() * pd.editStrings.length)];
-          $.ajax({
+      if (pd.performActions) {
+        var editString = pd.task.config.editText ||
+          pd.editStrings[Math.floor(Math.random() * pd.editStrings.length)];
+        pd.requests.send(
+          {
             url: "/api/editusertext",
             method: "post",
             data: {
@@ -927,30 +1490,30 @@ var pd = {
               uh: pd.config.uh,
               renderstyle: "html",
             },
-          }).then(
-            function () {
+          },
+          {
+            success: function () {
               pd.task.items[0].pdEdited = true;
               pd.actions.children.handleSingle();
             },
-            function () {
-              pd.task.info.errors++;
-              if (
-                !confirm(
-                  "Error editing " +
-                    (item.kind == "t3" ? "post" : "comment") +
-                    ", would you like to retry?"
-                )
-              ) {
-                item.pdEdited = true;
-              }
+            failure: function (xhr, textStatus, errorThrown) {
+              item.pdEditFailed = true;
+              pd.helpers.recordIssue(
+                "edit",
+                item,
+                xhr,
+                textStatus,
+                errorThrown
+              );
               pd.actions.children.handleSingle();
-            }
-          );
-        } else {
-          pd.task.items[0].pdEdited = true;
-          pd.actions.children.handleSingle();
-        }
-      }, 5000);
+            },
+          },
+          { action: "edit", item: item }
+        );
+      } else {
+        pd.task.items[0].pdEdited = true;
+        pd.actions.children.handleSingle();
+      }
     },
   },
   ui: {
@@ -1036,12 +1599,46 @@ var pd = {
           : "onecol"
       );
 
-      pd.task.info.ajaxCalls =
-        pd.task.info.errors +
-        pd.task.info.edited +
-        pd.task.info.deleted +
-        pd.task.info.donePages;
       document.title = pd.config.user + " | " + pd.task.info.ajaxCalls;
+    },
+    reportIssues: function () {
+      var issues = pd.task.issues.slice(),
+        goodbye = $("#pd__central .complete .goodbye"),
+        report,
+        openedConsoleGroup = false;
+      window.pd_lastIssues = issues;
+      goodbye.empty();
+      if (issues.length === 0) {
+        goodbye.append($("<hr/>"));
+        goodbye.append($("<p/>").text("No issues were recorded."));
+        return;
+      }
+
+      report = $('<div class="issue-report"/>');
+      report.append($("<h3/>").text("Issues recorded: " + issues.length));
+      report.append(
+        $("<p/>").text(
+          "Failed items were skipped. Rate-limited requests were retried automatically after a cooldown."
+        )
+      );
+      report.append($("<pre/>").text(JSON.stringify(issues, null, 2)));
+      goodbye.append($("<hr/>"));
+      goodbye.append(report);
+
+      if (console.groupCollapsed) {
+        openedConsoleGroup = true;
+        console.groupCollapsed(
+          "Power Delete Suite issues (" + issues.length + ")"
+        );
+      }
+      if (console.table) {
+        console.table(issues);
+      } else {
+        console.log(issues);
+      }
+      if (openedConsoleGroup && console.groupEnd) {
+        console.groupEnd();
+      }
     },
     done: function () {
       pd.ui.updateDisplay();
@@ -1073,22 +1670,8 @@ var pd = {
         pd.init();
       });
 
-      var numSubs = $("#pd__sub-list input:checked").length;
       $("#pd__sub-list input").prop("checked", false);
-      var debugInfo =
-        JSON.stringify($("#pd__form").serializeArray()) +
-        " number of subreddits: " +
-        numSubs;
-
-      $("#pd__central .complete .goodbye").html(
-        '<hr/><h3 class="submit-bug">' +
-          "<div>Having trouble?</div>" +
-          '<div><a href="https://www.reddit.com/message/compose?to=j0be&subject=PowerDeleteSuite%20Config&message=' +
-          encodeURIComponent(debugInfo) +
-          '" target="_blank">Send /u/j0be a message with your current settings.</a></div>' +
-          "<div><small>(for privacy, subreddit list is not included)</small></div>" +
-          "</h3>"
-      );
+      pd.ui.reportIssues();
 
       if (pd.task.config.isExporting && pd.exportItems.length > 0) {
         $("#pd__central .complete .goodbye").prepend(
@@ -1102,14 +1685,21 @@ var pd = {
       $("#pd__central .complete").show();
     },
   },
-  error: function () {
-    var reset = confirm(
-      "We ran into an error. Why not tell /u/j0be what you were doing to break it?\r\n\r\nWould you like to restart the script?"
+  error: function (event) {
+    var original = event && event.originalEvent ? event.originalEvent : event;
+    pd.helpers.recordIssue(
+      "runtime",
+      null,
+      null,
+      null,
+      original && original.error ? original.error : null,
+      {
+        message: original && original.message ? original.message : null,
+        source: original && original.filename ? original.filename : null,
+        line: original && original.lineno ? original.lineno : null,
+        column: original && original.colno ? original.colno : null,
+      }
     );
-    window.pd_processing = false;
-    if (reset) {
-      pd.init();
-    }
     return true;
   },
   performActions: true,
